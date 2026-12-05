@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Resume Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Pro Resume Builder</h1>
+  <p>Create your professional resume in minutes</p>
+  <div class="progress"><span id="stepLabel">Step 1 of 4</span><div class="bar"><i id="barFill"></i></div></div>
+</header>
+
+<main>
+  <!-- Step 1: experience level -->
+  <section id="step1" class="step">
+    <h2>Select Your Experience Level</h2>
+    <p class="hint">This helps us tailor which sections matter most on your resume.</p>
+    <div class="cards">
+      <button type="button" class="card" data-level="fresher">
+        <b>Fresher</b><span>Student or recent graduate with little to no professional experience.</span>
+      </button>
+      <button type="button" class="card" data-level="experienced">
+        <b>Experienced</b><span>Professional with existing work history and career achievements.</span>
+      </button>
+    </div>
+    <div class="nav"><button type="button" class="primary" data-go="2">Continue to Themes</button></div>
+  </section>
+
+  <!-- Step 2: theme -->
+  <section id="step2" class="step" hidden>
+    <h2>Choose a Theme</h2>
+    <p class="hint">Every theme updates live with your details later — pick the look you like.</p>
+    <div class="cards" id="themeCards"></div>
+    <div class="nav">
+      <button type="button" class="ghost" data-go="1">Back</button>
+      <button type="button" class="primary" data-go="3">Continue to Details</button>
+    </div>
+  </section>
+
+  <!-- Step 3: details + live preview -->
+  <section id="step3" class="step wide" hidden data-view="edit">
+    <h2>Enter Your Details &amp; Customize</h2>
+    <p class="hint">Fill in your information — your resume builds itself as you type.</p>
+    <div class="tabs">
+      <button type="button" data-tab="edit" class="on">Edit</button>
+      <button type="button" data-tab="preview">Live Preview</button>
+    </div>
+    <div class="split">
+      <form id="editor" onsubmit="return false">
+        <fieldset>
+          <legend>Design Settings</legend>
+          <label>Font Family
+            <select data-d="font">
+              <option value="'Inter', sans-serif">Inter (Modern)</option>
+              <option value="'Source Serif 4', serif">Source Serif 4 (Classic)</option>
+              <option value="'Fraunces', serif">Fraunces (Editorial)</option>
+            </select>
+          </label>
+          <label>Font Size
+            <select data-d="size">
+              <option value="12.5px">Small (12.5px)</option>
+              <option value="14px" selected>Medium (14px)</option>
+              <option value="15.5px">Large (15.5px)</option>
+            </select>
+          </label>
+          <label>Margins
+            <select data-d="pad">
+              <option value="20px">Narrow</option>
+              <option value="34px" selected>Normal</option>
+              <option value="48px">Wide</option>
+            </select>
+          </label>
+          <label>Accent Color <input type="color" data-d="accent" value="#1f5eff"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Personal Information</legend>
+          <input data-k="name" placeholder="Full Name" autocomplete="name">
+          <input data-k="title" placeholder="Professional Title">
+          <input data-k="email" type="email" placeholder="Email Address" autocomplete="email">
+          <div class="phone">
+            <select data-k="code" aria-label="Country code">
+              <option>+91</option><option>+1</option><option>+44</option><option>+61</option><option>+971</option><option>+65</option>
+            </select>
+            <input data-k="phone" type="tel" placeholder="Phone Number" autocomplete="tel">
+          </div>
+          <input data-k="city" placeholder="City, Country">
+          <input data-k="link" placeholder="LinkedIn / Website URL">
+          <label>Profile Picture (optional, shown on sidebar themes)
+            <input type="file" id="photo" accept="image/*">
+          </label>
+          <button type="button" class="ghost" id="photoRemove">Remove</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Professional Summary</legend>
+          <textarea data-k="summary" rows="4" placeholder="Two or three sentences about who you are and what you do best."></textarea>
+        </fieldset>
+
+        <div id="lists"></div>
+
+        <fieldset>
+          <legend>Skills</legend>
+          <textarea data-k="skills" rows="3" placeholder="Separate skills with commas: JavaScript, React, SQL"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cover Letter</legend>
+          <textarea data-k="cover" rows="8" placeholder="Optional. Adds a second page to your PDF."></textarea>
+        </fieldset>
+      </form>
+
+      <aside class="previewWrap"><div id="preview"></div></aside>
+    </div>
+    <div class="nav">
+      <button type="button" class="ghost" data-go="2">Back</button>
+      <button type="button" class="primary" data-go="4">Continue to Export</button>
+    </div>
+  </section>
+
+  <!-- Step 4: export -->
+  <section id="step4" class="step" hidden>
+    <h2>Your Resume is Ready</h2>
+    <p class="hint">Save your progress, download a PDF, or go back to keep editing.</p>
+    <div class="actions">
+      <button type="button" class="primary" id="exportPdf">Export as PDF</button>
+      <button type="button" id="save">Save</button>
+      <button type="button" id="load">Load Saved</button>
+      <button type="button" data-go="3">Edit Details</button>
+      <button type="button" data-go="2">Change Theme</button>
+    </div>
+    <p id="msg" class="hint" role="status"></p>
+    <div class="previewWrap final"><div id="preview2"></div></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
